@@ -1,58 +1,47 @@
 # 新站修改意见
 
-审查站点：[新站](http://155.138.214.216:8090/)
+## 117｜修正首页仍显示旧内容的视频时长FAQ
 
-仅保留未完成及待验证内容，沿用原编号。窄屏检查不等同于手机真机或跨浏览器验收。
+**状态：待修改。适用范围：正式站首页“How long are the generated videos?”问答及对应FAQPage结构化数据，桌面端及移动端。**
 
-## 111｜修正首页FAQ的视频分辨率说明
+- 截图中仍显示旧答案，将所有图生视频统一描述为5秒。删除整段旧答案，保留问题 **How long are the generated videos?**。
+- 新答案：**Free videos are 5 seconds long. With Premium Tools, you can generate individual videos up to 15 seconds long. For longer films with no limit on total length, use AI Movie to create connected clips and export them as one video.**
+- 明确只有免费工具的视频固定5秒；Premium Tools单个视频最长15秒；AI Movie通过连续生成相互衔接的Clip并导出影片，实现总时长不限，不暗示单次生成无限长或AI Movie免费。
+- 答案中的 **Premium Tools** 链接至 **/image-to-video/**，**AI Movie** 链接至 **/ai-movie/**。
+- 同步修改首页 **FAQPage JSON-LD** 中该问题的acceptedAnswer，保持可见答案与结构化数据一致。
+- 验收以正式域名 **https://vidou.ai/** 为准：部署后检查桌面端、移动端、页面源码及缓存更新，确保不再出现旧的整段5秒答案，两个功能链接可用；其他FAQ、Title、H1及URL保持原样。
 
-**状态：待修改。适用范围：首页FAQ的分辨率问答及对应FAQPage结构化数据，桌面端及移动端。**
+## 118｜为AI Movie增加页面分步引导及可重复打开的入口
 
-- 保留问题 **What resolution are the generated videos?**，删除当前将所有图生视频描述为720p（1280×720）输出的整段旧答案。
-- 新答案统一为：**The free image to video generator creates low-resolution videos. For 720p or 1080p HD, use Premium Tools and select your resolution before generating.**
-- 明确区分首页免费工具的低清输出和Premium Tools中可选的720p/1080p高清，不承诺免费输出720p，也不写固定像素尺寸以免与不同宽高比冲突。不暗示在免费模块付费后原地解锁，或可以直接将已有免费视频升级为HD。
-- 同步修改该问题在首页 **FAQPage JSON-LD** 中的acceptedAnswer，保持可见答案与结构化数据一致，清除这一问答的旧720p答案。
-- 验收：桌面端、移动端及页面源码中的对应问答均使用新答案，无旧段落残留；其他FAQ、首页Title、H1及URL保持原样。
+**状态：待修改。适用范围：/ai-movie/的电影列表、创建弹窗、Clip编辑及完整电影播放/导出页面，覆盖桌面端和移动端。**
 
-## 112｜修复80积分注册邀请弹窗的Google登录按钮样式
+- 改为直接在真实页面上提供交互式新用户引导：高亮当前操作区域，在其附近展示简短说明和步骤进度，帮助用户理解“创建电影 → 添加参考图 → 描述Clip → Preview → 续接Clip → HD → 导出”的流程。
+- 首次进入AI Movie时展示简短欢迎提示，提供 **Show me how** 和 **Skip**；用户主动开始后再展开引导。记录已完成或已跳过状态，不在每次访问时重复自动弹出。
+- 保留固定的 **Quick tour** 入口：电影列表页放在 **Create movie** 附近，电影编辑页右上角菜单中也提供同名入口，随时可以重新打开。现有描述框旁的 **Guide** 继续负责描述写法，保持其内容与用途，不将两个入口混为一谈。
 
-**状态：待修改。适用范围：免费用户受邀注册领取80积分时的Create Account弹窗，桌面端及移动端。**
+### 引导步骤与英文文案
 
-- 修复 **Continue with Google** 按钮外围露出白色矩形背景的问题。按钮应为完整、统一的圆角外观，外层无多余白底、矩形边缘或异常留白。
-- 按钮宽度与下方表单控件对齐，Google图标与文字垂直居中；窄屏下无溢出、裁切或尺寸错位。Google图标自身合理的白色圆形背景可以保留。
-- 检查Google按钮及其外层容器、SDK渲染区域或iframe的背景、尺寸与圆角设置，按实际原因修复；不要通过覆盖假按钮或裁掉可点击区域掩盖问题，保留真实Google登录及键盘焦点操作。
-- 验收：首次打开、关闭后重开、注册与登录切换后，按钮均正常显示，无白色矩形露底、重复渲染或尺寸变化，点击后正常进入Google登录流程。
-- 本项仅修复样式，保留80积分赠送规则、邮箱注册及当前免费任务行为，不修改相关业务文案。
+| 步骤 | 高亮区域 | 标题 | 说明 |
+| --- | --- | --- | --- |
+| 1 | Create movie及创建弹窗 | Create your movie | Give your movie a name, then choose its aspect ratio and HD resolution. |
+| 2 | Reference Images中的上传与命名区域 | Add your characters | Upload a clear picture for each character and give them a name. Use the same references throughout your movie. |
+| 3 | 描述框上方的角色名称及描述框 | Describe your first clip | Click a character’s name to insert their reference, then describe what happens in this clip. |
+| 4 | Duration及Preview Clip按钮 | Preview first | Choose a duration that fits the action. Check the credit cost, then generate a preview to review the result. |
+| 5 | Add Clip及现有确认弹窗 | Continue your story | Add the next clip to continue from the previous one. Once the next preview is generated, earlier previews can no longer be edited or regenerated. |
+| 6 | 单Clip的Generate HD及完整电影页的批量HD入口 | Generate in HD | Happy with your previews? Generate HD for one clip, or render the remaining clips from the full-movie page. |
+| 7 | Play all & export、HD切换及导出/下载按钮 | Export your movie | Select Play all & export, choose HD, and export your clips as one video. Download it when it’s ready. |
 
-## 113｜简化注册赠送积分的记录文案
+### 推进、退出与恢复规则
 
-**状态：待修改。适用范围：Credits History中注册赠送免费积分的记录，桌面端及移动端。**
+- 引导跟随实际页面状态推进：创建成功后定位参考图，图片上传成功并命名后定位描述框；添加下一段后在新Clip上说明连续生成的流程。真实操作尚未完成时，不误报该步骤已完成。
+- 提供 **Back / Next / Skip tour** 和关闭按钮，用户可先浏览后续说明，不强制上传素材、发起任务或花费积分才能看完引导。引导本身不自动创建电影、填写/替换描述、上传图片、点击生成或扣除积分。
+- 生成Preview、HD及导出等待期间收起遮挡页面的引导层，保留正常进度和操作；成功后在用户回到相应页面时提示下一步。任务失败或积分不足时保留正常错误处理，不误推进到成功步骤。
+- **Add Clip** 的锁定规则必须清楚说明，并保留现有添加Clip确认弹窗及“以后不再提示”的独立设置；引导不能绕过该确认，也不改变锁定规则。
+- 从已有Movie中重新打开引导时，根据当前页面及Clip状态定位可用区域；目标控件尚不存在时，先说明如何进入对应页面，不将提示定位到空白处，不擅自切换或修改用户的创作内容。
+- 任意时刻退出或重新开启引导，均保留当前图片、描述、参数、选中Clip及已有结果。跳过、关闭及引导完成状态与作品数据分离。
 
-- 注册赠送积分记录的说明统一显示为 **Sign-up bonus**。
-- 删除其后完整的括号及括号内内容，包括 **free video** 来源说明、关联任务编号等；例如 **Sign-up bonus (free video v399A0s6qhO8kR3r)** 改为 **Sign-up bonus**。
-- 新记录及已有记录均使用简化后的显示文案；仅调整展示，不改变赠送积分数量、到账时间、积分余额及后台关联数据，其他类型积分记录不受影响。
-- 验收：80积分注册奖励显示 **+80 credits**、**Sign-up bonus** 和原到账时间，无括号、来源说明或任务编号残留，移动端正常排版。
+### 移动端与验收
 
-## 114｜积分不足时使用弹窗提示并引导购买积分
-
-**状态：待修改。适用范围：AI Movie生成Preview、HD及批量HD等消耗积分的操作；其他工具相同积分不足场景同步统一。**
-
-- 用户点击生成且积分不足时，弹出明确的提示弹窗，替换目前生成按钮下方的 **Not enough credits…Top up** 行内提示，不同时重复显示两处。
-- 标题：**Not enough credits**。说明动态显示本次操作所需积分、当前可用余额及差额，不能写死截图中的数字。
-- 英文示例：**This generation needs 60 credits. You have 14 credits — add 46 more to continue.** 批量任务按实际校验所需总积分显示，并使用对应任务说明。
-- 弹窗提供主按钮 **Buy credits**，点击进入Pricing购买积分页面；次按钮 **Cancel** 以及关闭按钮关闭弹窗。支持Escape关闭、合理的键盘焦点及手机屏幕完整显示，弹窗出现后用户能正常操作。
-- 点击购买前不自动跳转；取消或关闭后保留当前描述、图片、参数、选中Clip及已有生成结果，不清空创作内容，不自动重新提交任务。
-- 积分不足的操作不得扣分或继续发起生成；前端余额预检和后端实际提交返回积分不足时均使用该弹窗，避免余额变化后仍退回旧行内报错。
-- 验收：余额14、操作需60积分时弹窗准确显示60/14/46；余额足够时正常生成；关闭、取消及购买入口正常，桌面端和移动端均无重复弹窗、背景穿透或内容遮挡。
-
-## 115｜调整图生视频、文生视频及AI Movie的高清生成定价
-
-**状态：待修改。适用范围：Image to Video、Text to Video及AI Movie的720p、1080p生成计费与相关价格展示。**
-
-- **720p：6 credits / second（6积分/秒）**，替换原10积分/秒。
-- **1080p：12 credits / second（12积分/秒）**，替换原15积分/秒。
-- 同步前端费用预估、生成按钮、确认/积分不足弹窗、后端实际扣费及失败退款计算，确保展示与扣费一致；AI Movie的单Clip HD及批量HD均按新单价计算。
-- 按用户选择的计费时长计算；AI Movie从Clip2开始为衔接向后端额外传递的1秒仍仅用于生成补偿，不因此向用户额外收费。
-- 同步Pricing页面中 **Image to Video**、**Text to Video**、**AI Movie** 的单价、计算示例及相关说明，清除这三项中的旧10/15积分每秒文案。5秒720p为30积分、1080p为60积分；10秒分别为60积分、120积分。示例含Preview时，单独加上现有Preview费用。
-- 文生视频同步使用上述新定价；不改变Preview费用、免费任务规则或既有历史订单的积分记录；新定价对生效后发起的任务适用，不对已扣费任务追溯改价。
-- 验收：图生视频、文生视频、AI Movie首Clip及后续Clip、单次与批量HD的预估、扣费及退款均使用新价格，Pricing中三项工具的单价及示例均一致。
+- 桌面端提示卡贴近高亮目标，移动端使用紧凑底部提示卡并将目标滚动到可见区域；卡片不遮挡当前需点击的控件。高亮区域允许完成当前操作，其他区域的遮罩不会导致页面无法退出或操作。
+- 支持键盘操作、清晰焦点、Escape退出及步骤变化提示；目标控件切换、弹窗打开、滚动或屏幕尺寸变化后重新定位，避免高亮错位、超出屏幕或遗留遮罩。
+- 验收：新用户可开始或跳过；创建、上传命名、引用角色、设置时长、Preview、添加下一段、HD、导出均可按引导完成；可以不消费积分浏览教程；处理中/失败/积分不足时不误推进；老用户可从两个Quick tour入口重开，关闭后数据不丢失；桌面端、移动端均无按钮遮挡、弹窗层级冲突或锁死。
